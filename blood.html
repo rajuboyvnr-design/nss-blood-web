@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#b91c1c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="NSS Blood App">
+    <title>NSS UNIT 72 BLOOD WEB | Campus Blood Network</title>
+
+    <!-- PWA Manifest & Instant App Meta -->
+    <link rel="manifest" href="data:application/manifest+json;charset=utf-8,{
+        %22name%22: %22NSS Unit 72 Blood Web%22,
+        %22short_name%22: %22BloodWeb%22,
+        %22start_url%22: %22.%22,
+        %22display%22: %22standalone%22,
+        %22background_color%22: %22#ffffff%22,
+        %22theme_color%22: %22#b91c1c%22,
+        %22icons%22: [
+            {
+                %22src%22: %22https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=192&q=80%22,
+                %22sizes%22: %22192x192%22,
+                %22type%22: %22image/jpeg%22
+            },
+            {
+                %22src%22: %22https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=512&q=80%22,
+                %22sizes%22: %22512x512%22,
+                %22type%22: %22image/jpeg%22
+            }
+        ]
+    }">
+    <link rel="apple-touch-icon" href="https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=192&q=80">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #dc2626;
+            --primary-dark: #991b1b;
+            --accent: #f87171;
+            --dark: #0f172a;
+            --text-light: #ffffff;
+            --text-soft: rgba(255, 255, 255, 0.88);
+            --liquid-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.14) 100%);
+            --liquid-surface-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.22) 100%);
+            --liquid-dark: linear-gradient(135deg, rgba(15, 23, 42, 0.56) 0%, rgba(15, 23, 42, 0.34) 100%);
+            --liquid-border: 1px solid rgba(255, 255, 255, 0.52);
+            --liquid-border-subtle: 1px solid rgba(255, 255, 255, 0.32);
+            --liquid-shadow:
+                0 18px 42px rgba(7, 12, 26, 0.28),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.18);
+            --liquid-hover-shadow:
+                0 22px 48px rgba(7, 12, 26, 0.34),
+                0 0 24px rgba(255, 255, 255, 0.18),
+                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.88),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.24);
+            --liquid-pill-shadow:
+                0 8px 20px rgba(7, 12, 26, 0.18),
+                inset 0 1px 1px rgba(255, 255, 255, 0.75);
+            --liquid-blur: blur(22px) saturate(185%);
+            --success: #16a34a;
+            --whatsapp: #25d366;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+            --blood-bg: url('https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=1600&q=80');
+            --aac-college-bg: url('https://aactni.edu.in/photos/infrastructure/Main%20Block-min.JPG');
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html, body {
+            min-height: 100%;
+        }
+
+        body {
+            position: relative;
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            background-color: #2a0709;
+            background-image: var(--blood-bg);
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        body.welcome-locked {
+            overflow: hidden;
+        }
+
+        body.welcome-locked #mainAppShell {
+            display: none;
+        }
+
+        #welcomeScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 99990;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background-color: #14080a;
+            background-image: var(--aac-college-bg);
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            transition: opacity 0.42s ease, transform 0.42s ease;
+        }
+
+        #welcomeScreen::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.28), transparent 45%),
+                linear-gradient(155deg, rgba(15, 23, 42, 0.52) 0%, rgba(69, 10, 10, 0.62) 55%, rgba(15, 23, 42, 0.72) 100%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #welcomeScreen.welcome-exit {
+            opacity: 0;
+            transform: scale(1.03);
+            pointer-events: none;
+        }
+
+        .welcome-card {
+            position: relative;
+            z-index: 1;
+            max-width: 640px;
+            width: 100%;
+            text-align: center;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.26) 0%, rgba(15, 23, 42, 0.56) 100%);
+            backdrop-filter: blur(22px) saturate(185%);
+            -webkit-backdrop-filter: blur(22px) saturate(185%);
+            border: var(--liquid-border);
+            border-radius: 30px;
+            padding: 2.4rem 1.8rem;
+            box-shadow: var(--liquid-shadow);
+        }
+
+        .welcome-college-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.14));
+            border: var(--liquid-border-subtle);
+            color: #ffffff;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 1.1rem;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65);
+        }
+
+        .welcome-card h1 {
+            font-size: 2.25rem;
+            line-height: 1.18;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 0.55rem;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
+        }
+
+        .welcome-card h2 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #fecaca;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+
+        .welcome-card p {
+            font-size: 0.94rem;
+            color: rgba(255, 255, 255, 0.92);
+            max-width: 520px;
+            margin: 0 auto 1.8rem;
+            line-height: 1.65;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+        }
+
+        .welcome-enter-btn {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.9) 0%, rgba(153, 27, 27, 0.94) 100%);
+            color: #ffffff;
+            border: var(--liquid-border);
+            padding: 14px 36px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 14px 32px rgba(220, 38, 38, 0.45), inset 0 1.5px 1px rgba(255, 255, 255, 0.8);
+        }
+
+        .welcome-enter-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 18px 38px rgba(220, 38, 38, 0.6), 0 0 24px rgba(255, 255, 255, 0.25), inset 0 1.5px 1.5px #ffffff;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: var(--blood-bg);
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 15%, rgba(248, 113, 113, 0.24), transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(185, 28, 28, 0.32), transparent 45%),
+                linear-gradient(150deg, rgba(127, 29, 29, 0.68) 0%, rgba(69, 10, 10, 0.72) 55%, rgba(24, 4, 6, 0.82) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        #appLoader {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(127, 29, 29, 0.86), rgba(15, 23, 42, 0.9));
+            backdrop-filter: blur(26px) saturate(180%);
+            -webkit-backdrop-filter: blur(26px) saturate(180%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            color: white;
+            transition: opacity 0.3s ease;
+        }
+
+        #appLoader i {
+            font-size: 3.5rem;
+            color: #fca5a5;
+            animation: heartbeat 1s infinite;
+            margin-bottom: 0.8rem;
+            filter: drop-shadow(0 6px 16px rgba(239, 68, 68, 0.5));
+        }
+
+        #appLoader h2 {
+            font-size: 1.15rem;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .push-banner, .install-banner {
+            color: white;
+            padding: 9px 16px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: var(--liquid-blur);
+            -webkit-backdrop-filter: var(--liquid-blur);
+            box-shadow: var(--liquid-pill-shadow);
+            position: relative;
+            z-index: 1002;
+            font-size: 0.84rem;
+            gap: 10px;
+            border-bottom: var(--liquid-border-subtle);
+        }
+
+        .push-banner {
+            background: linear-gradient(135deg, rgba(185, 28, 28, 0.72), rgba(127, 29, 29, 0.58));
+        }
+
+        .install-banner {
+            background: linear-gradient(135deg, rgba(21, 128, 61, 0.72), rgba(20, 83, 45, 0.58));
+        }
+
+        .push-btn, .install-btn {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.65));
+            color: var(--dark);
+            border: var(--liquid-border);
+            padding: 5px 15px;
+            font-weight: 600;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-size: 0.78rem;
+            box-shadow: var(--liquid-pill-shadow);
+        }
+
+        .push-btn:hover, .install-btn:hover {
+            transform: translateY(-1px) scale(1.03);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.82));
+            box-shadow: 0 10px 22px rgba(255, 255, 255, 0.24), inset 0 1px 1px #ffffff;
+        }
+
+        header {
+            background: var(--liquid-dark);
+            backdrop-filter: var(--liquid-blur);
+            -webkit-backdrop-filter: var(--liquid-blur);
+            color: white;
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 12px 32px rgba(7, 12, 26, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.24);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: var(--liquid-border-subtle);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        .logo-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(248, 113, 113, 0.85), rgba(153, 27, 27, 0.85));
+            border: var(--liquid-border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-badge {
+            transform: scale(1.06) rotate(-3deg);
+            box-shadow: 0 8px 20px rgba(248, 113, 113, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+        }
+
+        .logo-badge i {
+            color: #fff;
+            font-size: 0.98rem;
+            animation: heartbeat 1.4s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.92);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 13px;
+            border-radius: 999px;
+            transition: var(--transition);
+            font-size: 0.82rem;
+            white-space: nowrap;
+            border: 1px solid transparent;
+        }
+
+        nav a:hover {
+            color: #fff;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.12));
+            border-color: rgba(255, 255, 255, 0.52);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(255, 255, 255, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.72);
+        }
+
+        nav a.active {
+            color: #fff;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.82), rgba(153, 27, 27, 0.82));
+            border: var(--liquid-border);
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.72);
+        }
+
+        .fast-access-bar {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.12) 100%);
+            backdrop-filter: var(--liquid-blur);
+            -webkit-backdrop-filter: var(--liquid-blur);
+            color: #ffffff;
+            padding: 0.65rem 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-bottom: var(--liquid-border-subtle);
+            box-shadow: 0 8px 24px rgba(7, 12, 26, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        .fast-access-bar .fast-label {
+            font-weight: 700;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #fecaca;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-right: 4px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+        }
+
+        .fast-btn {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.16) 100%);
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px) saturate(180%);
+            color: #ffffff;
+            border: var(--liquid-border-subtle);
+            padding: 5px 13px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 4px 12px rgba(7, 12, 26, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        }
+
+        .fast-btn:hover {
+            background: linear-gradient(135deg, rgba(248, 113, 113, 0.76), rgba(185, 28, 28, 0.74));
+            border-color: rgba(255, 255, 255, 0.82);
+            color: #ffffff;
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 22px rgba(220, 38, 38, 0.32), inset 0 1px 1.5px rgba(255, 255, 255, 0.85);
+        }
+
+        .hero {
+            background: transparent;
+            color: #ffffff;
+            padding: 3.6rem 1.25rem 2.4rem;
+            position: relative;
+        }
+
+        .hero-inner {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .hero-glass-box {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.28) 0%, rgba(15, 23, 42, 0.44) 100%);
+            backdrop-filter: blur(24px) saturate(190%);
+            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            border: var(--liquid-border);
+            border-radius: 28px;
+            padding: 2.2rem;
+            box-shadow: var(--liquid-shadow);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .hero-glass-box:hover {
+            border-color: rgba(255, 255, 255, 0.76);
+            box-shadow: var(--liquid-hover-shadow);
+        }
+
+        .hero-glass-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 8%;
+            right: 8%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+            pointer-events: none;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.14));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--liquid-border-subtle);
+            color: #ffffff;
+            padding: 6px 15px;
+            border-radius: 999px;
+            font-size: 0.77rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            margin-bottom: 1rem;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65);
+            transition: var(--transition);
+        }
+
+        .hero h1 {
+            font-size: 2.55rem;
+            line-height: 1.18;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.4px;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero h1 span {
+            color: #fecaca;
+        }
+
+        .hero p {
+            font-size: 0.98rem;
+            color: rgba(255, 255, 255, 0.94);
+            max-width: 680px;
+            margin-bottom: 1.75rem;
+            line-height: 1.7;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.84) 0%, rgba(153, 27, 27, 0.86) 100%);
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px) saturate(180%);
+            color: white;
+            border: var(--liquid-border);
+            padding: 11px 22px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 10px 24px rgba(185, 28, 28, 0.34), inset 0 1.5px 1px rgba(255, 255, 255, 0.68);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px) scale(1.015);
+            background: linear-gradient(135deg, rgba(248, 113, 113, 0.92) 0%, rgba(153, 27, 27, 0.94) 100%);
+            border-color: rgba(255, 255, 255, 0.86);
+            box-shadow: 0 16px 32px rgba(220, 38, 38, 0.46), 0 0 20px rgba(255, 255, 255, 0.2), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.9);
+        }
+
+        .btn-outline-light {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.14) 100%);
+            color: #ffffff;
+            border: var(--liquid-border);
+            box-shadow: var(--liquid-pill-shadow);
+        }
+
+        .btn-success-solid {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.82) 0%, rgba(21, 128, 61, 0.86) 100%);
+            border: var(--liquid-border);
+            box-shadow: 0 10px 24px rgba(21, 128, 61, 0.32), inset 0 1.5px 1px rgba(255, 255, 255, 0.68);
+        }
+
+        .front-body {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1.2rem 1.25rem 1rem;
+        }
+
+        .front-section-head {
+            text-align: center;
+            max-width: 740px;
+            margin: 0 auto 2rem;
+            background: var(--liquid-surface);
+            backdrop-filter: var(--liquid-blur);
+            -webkit-backdrop-filter: var(--liquid-blur);
+            border: var(--liquid-border);
+            border-radius: 24px;
+            padding: 1.45rem 1.6rem;
+            box-shadow: var(--liquid-shadow);
+            transition: var(--transition);
+        }
+
+        .front-section-head .eyebrow {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: #fecaca;
+            margin-bottom: 0.35rem;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        .front-section-head h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 0.45rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+        }
+
+        .front-section-head p {
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.94rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .feature-card {
+            background: var(--liquid-surface);
+            backdrop-filter: var(--liquid-blur);
+            -webkit-backdrop-filter: var(--liquid-blur);
+            border: var(--liquid-border);
+            border-radius: 24px;
+            padding: 1.55rem;
+            box-shadow: var(--liquid-shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: var(--liquid-surface-strong);
+            border-color: rgba(255, 255, 255, 0.84);
+            box-shadow: var(--liquid-hover-shadow);
+        }
+
+        .feature-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.2));
+            border: var(--liquid-border);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75);
+        }
+
+        .feature-card h3 {
+            font-size: 1.06rem;
+            font-weight: 700;
+            margin-bottom: 0.45rem;
+            color: #ffffff;
+        }
+
+        .feature-card p {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+        }
+
+        .workflow-box {
+            background: var(--liquid-surface);
+            backdrop-filter: var(--liquid-blur);
+            -webkit-backdrop-filter: var(--liquid-blur);
+            border: var(--liquid-border);
+            border-radius: 26px;
+            padding: 2rem 1.5rem;
+            box-shadow: var(--liquid-shadow);
+        }
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .step-item {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.32), rgba(15, 23, 42, 0.28));
+            border: var(--liquid-border-subtle);
+            border-radius: 18px;
+            padding: 1.15rem;
+        }
+
+        .step-num {
+            display: inline-block;
+            font-size: 0.73rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.82), rgba(153, 27, 27, 0.82));
+            border: 1px solid rgba(255, 255, 255, 0.48);
+            padding: 2px 10px;
+            border-radius: 999px;
+            margin-bottom: 0.55rem;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: none;
+            background: transparent;
+        }
+
+        .container.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header-box {
+            text-align: center;
+            margin: 0 auto 1.8rem;
+            max-width: 640px;
+            background: var(--liquid-surface);
+            backdrop-filter: var(--liquid-blur);
+            border: var(--liquid-border);
+            border-radius: 24px;
+            padding: 1.25rem 1.4rem;
+            box-shadow: var(--liquid-shadow);
+        }
+
+        .page-top-logo {
+            width: 54px;
+            height: 54px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.22));
+            border-radius: 17px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.55rem;
+            border: var(--liquid-border);
+        }
+
+        .page-top-logo i {
+            font-size: 1.45rem;
+            color: #ffffff;
+        }
+
+        .section-title {
+            color: #ffffff;
+            font-size: 1.75rem;
+            font-weight: 800;
+        }
+
+        .form-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.36) 0%, rgba(15, 23, 42, 0.32) 100%);
+            backdrop-filter: blur(24px) saturate(190%);
+            padding: 2rem 1.6rem;
+            border-radius: 28px;
+            box-shadow: var(--liquid-shadow);
+            max-width: 750px;
+            width: 100%;
+            margin: 0 auto;
+            border: var(--liquid-border);
+        }
+
+        .form-group { margin-bottom: 1.1rem; }
+        .form-group label { display: block; margin-bottom: 0.4rem; font-weight: 600; color: #ffffff; font-size: 0.86rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: var(--liquid-border-subtle);
+            border-radius: 14px;
+            font-size: 0.92rem;
+            color: var(--dark);
+            background: rgba(255, 255, 255, 0.78);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        .video-bg-section {
+            width: 100%;
+            min-height: 100vh;
+            padding: 2.5rem 1rem 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .badge-banner { text-align: center; margin-bottom: 1.2rem; }
+        .badge-banner img { max-width: 90px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.85); }
+
+        .admin-login-box {
+            max-width: 400px;
+            margin: 2rem auto;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.36) 0%, rgba(15, 23, 42, 0.36) 100%);
+            backdrop-filter: blur(24px);
+            padding: 2.1rem 1.6rem;
+            border-radius: 28px;
+            border: var(--liquid-border);
+        }
+
+        .admin-dashboard { display: none; }
+
+        .admin-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--liquid-dark);
+            padding: 1rem 1.3rem;
+            border-radius: 24px;
+            border: var(--liquid-border);
+        }
+
+        .admin-panel-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.15) 100%);
+            backdrop-filter: blur(24px);
+            padding: 1.3rem;
+            border-radius: 24px;
+            margin-bottom: 1.75rem;
+            border: var(--liquid-border);
+            overflow-x: auto;
+        }
+
+        .panel-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 10px; }
+        .filter-group { display: flex; align-items: center; gap: 6px; color: #ffffff; }
+        .filter-group select { padding: 5px 12px; border-radius: 999px; font-size: 0.85rem; color: var(--dark); font-weight: 600; }
+
+        .btn-excel {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.82), rgba(21, 128, 61, 0.88));
+            color: white;
+            border: var(--liquid-border-subtle);
+            padding: 6px 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 0.6rem;
+            min-width: 600px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 18px;
+            overflow: hidden;
+            color: var(--dark);
+            border: var(--liquid-border);
+        }
+
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.34); font-size: 0.84rem; }
+        th { background: rgba(15, 23, 42, 0.78); color: #ffffff; white-space: nowrap; }
+        tbody tr:hover { background: rgba(255, 255, 255, 0.6); }
+
+        .action-btns { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+        .btn-accept, .btn-reject, .btn-match, .btn-delete, .btn-restore {
+            padding: 4px 10px; font-size: 0.75rem; font-weight: 600; border-radius: 999px; color: white; cursor: pointer; border: none;
+        }
+        .btn-accept { background: #16a34a; }
+        .btn-reject { background: #ea580c; }
+        .btn-match { background: #0284c7; }
+        .btn-delete { background: #dc2626; }
+        .btn-restore { background: #d97706; }
+
+        .whatsapp-link { color: #14532d; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+        .bell-icon { cursor: pointer; color: var(--primary); font-size: 1.05rem; margin-left: 3px; }
+
+        .modal {
+            display: none; position: fixed; z-index: 2000; inset: 0;
+            background-color: rgba(7, 12, 26, 0.56); backdrop-filter: blur(14px);
+            justify-content: center; align-items: center; padding: 15px;
+        }
+        .modal-content {
+            background: rgba(255, 255, 255, 0.9); padding: 1.9rem 1.4rem; border-radius: 28px;
+            max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto; color: var(--dark);
+        }
+        .close-modal { float: right; font-size: 1.4rem; font-weight: bold; cursor: pointer; }
+
+        footer {
+            background: var(--liquid-dark); color: rgba(255, 255, 255, 0.92);
+            text-align: center; padding: 1.6rem 1rem; margin-top: 3.5rem; font-size: 0.85rem;
+        }
+
+        @media (max-width: 900px) {
+            .features-grid { grid-template-columns: 1fr; }
+            .workflow-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 8px; }
+            .form-row { grid-template-columns: 1fr; }
+            .workflow-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="welcome-locked">
+
+    <!-- Welcome Gate -->
+    <div id="welcomeScreen">
+        <div class="welcome-card">
+            <div class="welcome-college-badge">
+                <i class="fa-solid fa-university"></i> Arul Anandar College (Autonomous), Karumathur
+            </div>
+            <h1>Welcome to NSS Unit 72 Blood Web</h1>
+            <h2>Campus Blood Donor & Emergency Coordination Network</h2>
+            <p>
+                Connect with student donors, coordinate urgent blood requests, log donations,
+                and manage blood camps for Arul Anandar College.
+            </p>
+            <button type="button" class="welcome-enter-btn" onclick="enterBloodWeb()">
+                <span>Enter</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="mainAppShell">
+        <div id="appLoader">
+            <i class="fa-solid fa-droplet"></i>
+            <h2>NSS UNIT 72 BLOOD WEB</h2>
+        </div>
+
+        <div id="pushBanner" class="push-banner">
+            <span><i class="fa-solid fa-bell"></i> Enable Push Notifications for instant emergency blood alerts!</span>
+            <button class="push-btn" onclick="requestPushPermission()">Enable Alerts</button>
+        </div>
+
+        <div id="installBanner" class="install-banner">
+            <span><i class="fa-solid fa-mobile-screen-button"></i> Install NSS Blood App for instant access!</span>
+            <button class="install-btn" id="installAppBtn">Install App</button>
+        </div>
+
+        <header>
+            <div class="logo">
+                <span class="logo-badge"><i class="fa-solid fa-droplet"></i></span>
+                <span>NSS UNIT 72 BLOOD WEB</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showSection('home', event)" class="active">Home</a></li>
+                    <li><a href="#" onclick="showSection('donor-reg', event)">Donor</a></li>
+                    <li><a href="#" onclick="showSection('blood-req', event)">Request</a></li>
+                    <li><a href="#" onclick="showSection('donate-form-sec', event)">Daily</a></li>
+                    <li><a href="#" onclick="showSection('post-donation-sec', event)">Post-Donation</a></li>
+                    <li><a href="#" onclick="showSection('camp-reg', event)">Camp</a></li>
+                    <li><a href="#" onclick="showSection('admin-sec', event)">Admin</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="fast-access-bar">
+            <span class="fast-label"><i class="fa-solid fa-bolt"></i> Quick Actions</span>
+            <a href="#" class="fast-btn" onclick="showSection('donor-reg', event)"><i class="fa-solid fa-user-plus"></i> Donor Register</a>
+            <a href="#" class="fast-btn" onclick="showSection('blood-req', event)"><i class="fa-solid fa-hand-holding-medical"></i> Need Blood</a>
+            <a href="#" class="fast-btn" onclick="showSection('donate-form-sec', event)"><i class="fa-solid fa-hand-holding-droplet"></i> Daily Form</a>
+            <a href="#" class="fast-btn" onclick="showSection('post-donation-sec', event)"><i class="fa-solid fa-hospital-user"></i> Post-Donation</a>
+            <a href="#" class="fast-btn" onclick="showSection('camp-reg', event)"><i class="fa-solid fa-campground"></i> Blood Camp</a>
+            <a href="#" class="fast-btn" onclick="showSection('admin-sec', event)"><i class="fa-solid fa-lock"></i> Admin</a>
+        </div>
+
+        <!-- Home -->
+        <div id="home" class="container active" style="margin-top:0; padding:0; max-width:100%;">
+            <section class="hero">
+                <div class="hero-inner">
+                    <div class="hero-glass-box">
+                        <div class="hero-pill">
+                            <i class="fa-solid fa-shield-heart"></i> NSS UNIT 72 • ARUL ANANDAR COLLEGE CAMPUS NETWORK
+                        </div>
+                        <h1>Every Drop Counts. <span>Save a Life Today.</span></h1>
+                        <p>
+                            A fast, structured campus blood coordination portal connecting student donors, hospitals,
+                            and NSS coordinators with verified approval workflows, 90-day safe donation tracking,
+                            and instant emergency response.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#" class="btn" onclick="showSection('blood-req', event)"><i class="fa-solid fa-hand-holding-medical"></i> Need Blood Urgently</a>
+                            <a href="#" class="btn btn-outline-light" onclick="showSection('donor-reg', event)"><i class="fa-solid fa-user-plus"></i> Become a Donor</a>
+                            <a href="#" class="btn btn-success-solid" onclick="showSection('post-donation-sec', event)"><i class="fa-solid fa-hospital-user"></i> Post-Donation Form</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="front-body">
+                <div class="front-section-head">
+                    <div class="eyebrow">Why NSS Unit 72 Blood Web</div>
+                    <h2>Built for Speed, Safety & Campus Coordination</h2>
+                    <p>Designed to help students register safely, log donations accurately, and respond quickly during emergencies.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                        <h3>90-Day Eligibility Check</h3>
+                        <p>Automatically tracks last donation dates and post-donation records so donors stay safe.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-user-check"></i></div>
+                        <h3>Multi-Level Request Verification</h3>
+                        <p>Blood requests follow Approver 1 and Approver 2 verification before broadcasting.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fa-solid fa-file-excel"></i></div>
+                        <h3>Organized Records & Camp Logs</h3>
+                        <p>Structured CSV/Excel export for donors, daily donations, post-donations, and camps.</p>
+                    </div>
+                </div>
+
+                <div class="workflow-box">
+                    <div class="eyebrow" style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:#fecaca;">How It Works</div>
+                    <h3 style="font-size:1.35rem; font-weight:800; color:#ffffff; margin-top:0.2rem;">Simple 4-Step Life-Saving Process</h3>
+                    <div class="workflow-grid">
+                        <div class="step-item"><span class="step-num">STEP 01</span><h4>Register or Request</h4><p>Sign up as a donor or submit a patient blood request.</p></div>
+                        <div class="step-item"><span class="step-num">STEP 02</span><h4>Approval Flow</h4><p>Verified through Approver 1 and Approver 2.</p></div>
+                        <div class="step-item"><span class="step-num">STEP 03</span><h4>Smart Matching</h4><p>Compatible groups with 90-day eligibility check.</p></div>
+                        <div class="step-item"><span class="step-num">STEP 04</span><h4>Log Completion</h4><p>Submit post-donation details after donating.</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Donor Registration -->
+        <div id="donor-reg" class="container" style="max-width:100%; margin:0; padding:0;">
+            <div class="video-bg-section">
+                <div class="section-header-box">
+                    <div class="page-top-logo"><i class="fa-solid fa-droplet"></i></div>
+                    <h2 class="section-title">Blood Donor Registration</h2>
+                </div>
+                <div class="form-card">
+                    <div class="badge-banner">
+                        <img src="https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=300&q=80" alt="Donor Theme">
+                    </div>
+                    <form id="donorForm" onsubmit="registerDonor(event)">
+                        <div class="form-row">
+                            <div class="form-group"><label>Full Name</label><input type="text" id="d_name" required></div>
+                            <div class="form-group"><label>Age (18+)</label><input type="number" id="d_age" required min="18"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Roll No</label><input type="text" id="d_roll" required></div>
+                            <div class="form-group">
+                                <label>Academic Year</label>
+                                <select id="d_year" required>
+                                    <option value="">Select Year</option>
+                                    <option value="1st Year">1st Year</option>
+                                    <option value="2nd Year">2nd Year</option>
+                                    <option value="3rd Year (Final Year)">3rd Year (Final Year)</option>
+                                    <option value="4th Year (Final Year)">4th Year (Final Year / Engg)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Semester</label><select id="d_semester" required><option value="">Select</option><option value="Semester 1">Semester 1</option><option value="Semester 2">Semester 2</option></select></div>
+                            <div class="form-group"><label>Shift</label><select id="d_shift" required><option value="">Select</option><option value="Shift 1">Shift 1</option><option value="Shift 2">Shift 2</option></select></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Blood Group</label>
+                                <select id="d_group" required>
+                                    <option value="">Select Group</option>
+                                    <option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option>
+                                    <option value="O+">O+</option><option value="O-">O-</option><option value="AB+">AB+</option><option value="AB-">AB-</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>Mobile Number</label><input type="tel" id="d_mobile" required pattern="[0-9]{10}"></div>
+                        </div>
+                        <div class="form-group"><label>WhatsApp Number</label><input type="tel" id="d_whatsapp" required pattern="[0-9]{10}"></div>
+                        <div class="form-group">
+                            <label>Last Donated Date</label>
+                            <input type="date" id="d_last_date" onchange="calculateEligibility()">
+                            <small id="eligibilityMsg" style="display:block; margin-top:6px; font-weight:600; background:rgba(255,255,255,0.82); padding:4px 10px; border-radius:10px;"></small>
+                        </div>
+                        <button type="submit" id="donorSubmitBtn" class="btn" style="width:100%;">Register as Donor</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blood Request -->
+        <div id="blood-req" class="container">
+            <div class="section-header-box">
+                <div class="page-top-logo"><i class="fa-solid fa-hand-holding-medical"></i></div>
+                <h2 class="section-title">Request Blood</h2>
+            </div>
+            <div class="form-card">
+                <form id="requestForm" onsubmit="submitRequest(event)">
+                    <div class="form-row">
+                        <div class="form-group"><label>Date</label><input type="date" id="req_date" required></div>
+                        <div class="form-group"><label>Patient Name</label><input type="text" id="p_name" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Age</label><input type="number" id="p_age" required min="1"></div>
+                        <div class="form-group"><label>Blood Group Required</label><select id="p_group" required><option value="">Select</option><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="O+">O+</option><option value="O-">O-</option><option value="AB+">AB+</option><option value="AB-">AB-</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Units Required</label><input type="number" id="p_units" required min="1"></div>
+                        <div class="form-group"><label>Reason</label><input type="text" id="p_reason" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Hospital Name</label><input type="text" id="h_name" required></div>
+                        <div class="form-group"><label>Hospital Address</label><input type="text" id="h_address" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Requester Name</label><input type="text" id="r_name" required></div>
+                        <div class="form-group"><label>Relation</label><input type="text" id="r_relation" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Mobile</label><input type="tel" id="r_mobile" required pattern="[0-9]{10}"></div>
+                        <div class="form-group"><label>WhatsApp</label><input type="tel" id="r_whatsapp" required pattern="[0-9]{10}"></div>
+                    </div>
+                    <div class="form-group"><label>Work / Designation</label><input type="text" id="r_work" required></div>
+                    <button type="submit" class="btn" style="width:100%;">Submit Blood Request</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Daily Donation -->
+        <div id="donate-form-sec" class="container">
+            <div class="section-header-box">
+                <div class="page-top-logo"><i class="fa-solid fa-hand-holding-droplet"></i></div>
+                <h2 class="section-title">Daily Blood Donation Form</h2>
+            </div>
+            <div class="form-card">
+                <form id="dailyDonateForm" onsubmit="submitDailyDonation(event)">
+                    <div class="form-row">
+                        <div class="form-group"><label>Donor Name</label><input type="text" id="df_name" required></div>
+                        <div class="form-group"><label>Roll No</label><input type="text" id="df_roll" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Academic Year</label><select id="df_year" required><option value="">Select</option><option value="1st Year">1st Year</option><option value="2nd Year">2nd Year</option><option value="3rd Year (Final Year)">3rd Year (Final Year)</option><option value="4th Year (Final Year)">4th Year (Final Year)</option></select></div>
+                        <div class="form-group"><label>Semester</label><select id="df_semester" required><option value="">Select</option><option value="Semester 1">Semester 1</option><option value="Semester 2">Semester 2</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Shift</label><select id="df_shift" required><option value="">Select</option><option value="Shift 1">Shift 1</option><option value="Shift 2">Shift 2</option></select></div>
+                        <div class="form-group"><label>Blood Group</label><select id="df_group" required><option value="">Select</option><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="O+">O+</option><option value="O-">O-</option><option value="AB+">AB+</option><option value="AB-">AB-</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Mobile</label><input type="tel" id="df_mobile" required pattern="[0-9]{10}"></div>
+                        <div class="form-group"><label>WhatsApp</label><input type="tel" id="df_whatsapp" required pattern="[0-9]{10}"></div>
+                    </div>
+                    <div class="form-group"><label>Age (18+)</label><input type="number" id="df_age" required min="18"></div>
+                    <button type="submit" class="btn btn-success-solid" style="width:100%;">Submit Daily Donation Record</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Post-Donation -->
+        <div id="post-donation-sec" class="container">
+            <div class="section-header-box">
+                <div class="page-top-logo"><i class="fa-solid fa-hospital-user"></i></div>
+                <h2 class="section-title">Post-Donation Completion Form</h2>
+            </div>
+            <div class="form-card">
+                <form id="postDonationForm" onsubmit="submitPostDonation(event)">
+                    <div class="form-row">
+                        <div class="form-group"><label>Name</label><input type="text" id="pd_name" required></div>
+                        <div class="form-group"><label>Roll No</label><input type="text" id="pd_roll" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Hospital Name</label><input type="text" id="pd_hospital" required></div>
+                        <div class="form-group"><label>Date</label><input type="date" id="pd_date" required></div>
+                    </div>
+                    <div class="form-group"><label>Blood Group</label><select id="pd_group" required><option value="">Select</option><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="O+">O+</option><option value="O-">O-</option><option value="AB+">AB+</option><option value="AB-">AB-</option></select></div>
+                    <button type="submit" class="btn btn-success-solid" style="width:100%;">Submit Post-Donation Record</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Camp -->
+        <div id="camp-reg" class="container">
+            <div class="section-header-box">
+                <div class="page-top-logo"><i class="fa-solid fa-clipboard-user"></i></div>
+                <h2 class="section-title">Blood Camp Registration</h2>
+            </div>
+            <div class="form-card">
+                <form id="campForm" onsubmit="submitCamp(event)">
+                    <div class="form-row">
+                        <div class="form-group"><label>Name</label><input type="text" id="c_name" required></div>
+                        <div class="form-group"><label>Roll No</label><input type="text" id="c_roll" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Department</label><input type="text" id="c_dept" required></div>
+                        <div class="form-group"><label>Year</label><select id="c_year" required><option value="">Select</option><option value="1st Year">1st Year</option><option value="2nd Year">2nd Year</option><option value="3rd Year (Final Year)">3rd Year (Final Year)</option><option value="4th Year (Final Year)">4th Year (Final Year)</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Semester</label><select id="c_semester" required><option value="">Select</option><option value="Semester 1">Semester 1</option><option value="Semester 2">Semester 2</option></select></div>
+                        <div class="form-group"><label>Part-V</label><select id="c_partv" required><option value="">Select</option><option value="NSS">NSS</option><option value="NCC">NCC</option><option value="YRC">YRC</option><option value="RRC">RRC</option><option value="Sports">Sports</option><option value="Fine Arts">Fine Arts</option><option value="Others">Others</option></select></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Blood Group</label><select id="c_group" required><option value="">Select</option><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="O+">O+</option><option value="O-">O-</option><option value="AB+">AB+</option><option value="AB-">AB-</option></select></div>
+                        <div class="form-group"><label>Mobile</label><input type="tel" id="c_mobile" required pattern="[0-9]{10}"></div>
+                    </div>
+                    <div class="form-group"><label>WhatsApp</label><input type="tel" id="c_whatsapp" required pattern="[0-9]{10}"></div>
+                    <button type="submit" class="btn" style="width:100%;">Register for Camp</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Admin -->
+        <div id="admin-sec" class="container">
+            <div id="adminLoginBox" class="admin-login-box">
+                <h2 style="text-align:center; margin-bottom:1.2rem;">Admin Portal</h2>
+                <form onsubmit="adminLogin(event)">
+                    <div class="form-group"><label>Username</label><input type="text" id="adminUser" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" id="adminPass" required></div>
+                    <button type="submit" class="btn" style="width:100%;">Login</button>
+                </form>
+            </div>
+
+            <div id="adminDashboard" class="admin-dashboard">
+                <div class="admin-header-bar">
+                    <h2>NSS Unit 72 Control Panel</h2>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn" id="acadStatusBtn" onclick="toggleAcademicStatus()">Academic Open</button>
+                        <button class="btn" onclick="processAcademicExpiry()">Clean Expired Final Years</button>
+                        <button class="btn" onclick="openAcadKeyModal()">Academic Key</button>
+                        <button class="btn" onclick="openApproverModal()">Approval Numbers</button>
+                        <button class="btn" onclick="openPasswordModal()">Credentials</button>
+                        <button class="btn" onclick="adminLogout()">Logout</button>
+                    </div>
+                </div>
+
+                <div class="admin-panel-card">
+                    <div class="panel-header-flex"><h3>Post-Donation Completion Records</h3><button class="btn-excel" onclick="downloadPostDonationExcel()">Excel</button></div>
+                    <table><thead><tr><th>Name</th><th>Roll No</th><th>Hospital</th><th>Date</th><th>Group</th><th>Action</th></tr></thead><tbody id="postDonationTableBody"></tbody></table>
+                </div>
+
+                <div class="admin-panel-card">
+                    <div class="panel-header-flex"><h3>Blood Requests</h3></div>
+                    <table><thead><tr><th>Patient</th><th>Group</th><th>Units</th><th>Hospital</th><th>Requester</th><th>Status</th><th>Actions</th></tr></thead><tbody id="requestsTableBody"></tbody></table>
+                </div>
+
+                <div class="admin-panel-card">
+                    <div class="panel-header-flex"><h3>Daily Donations</h3><button class="btn-excel" onclick="downloadDailyDonationsExcel()">Excel</button></div>
+                    <table><thead><tr><th>Name</th><th>Roll No</th><th>Year/Sem/Shift</th><th>Group</th><th>Mobile</th><th>WhatsApp</th><th>Age</th><th>Action</th></tr></thead><tbody id="dailyDonationsTableBody"></tbody></table>
+                </div>
+
+                <div class="admin-panel-card">
+                    <div class="panel-header-flex">
+                        <h3>Donors</h3>
+                        <div class="filter-group">
+                            <select id="donorGroupFilter" onchange="loadAdminData()">
+                                <option value="">All Groups</option><option value="A+">A+</option><option value="A-">A-</option><option value="B+">B+</option><option value="B-">B-</option><option value="O+">O+</option><option value="O-">O-</option><option value="AB+">AB+</option><option value="AB-">AB-</option>
+                            </select>
+                            <button class="btn-excel" onclick="downloadDonorsExcel()">Excel</button>
+                        </div>
+                    </div>
+                    <table><thead><tr><th>Name</th><th>Roll No</th><th>Year/Sem/Shift</th><th>Group</th><th>Mobile</th><th>WhatsApp</th><th>Last Donated</th><th>Action</th></tr></thead><tbody id="donorsTableBody"></tbody></table>
+                </div>
+
+                <div class="admin-panel-card">
+                    <div class="panel-header-flex">
+                        <h3>Donor Eligibility Analysis (90 Days)</h3>
+                        <select id="eligFilter" onchange="renderEligibilityAnalysis()">
+                            <option value="">All Donors</option><option value="eligible">Eligible Now</option><option value="cooling">Not Eligible</option>
+                        </select>
+                    </div>
+                    <div id="eligSummary" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:0.8rem;"></div>
+                    <table><thead><tr><th>Name</th><th>Roll No</th><th>Group</th><th>Last Donated</th><th>Days Since</th><th>Next Eligible</th><th>Status</th></tr></thead><tbody id="eligTableBody"></tbody></table>
+                </div>
+
+                <div class="admin-panel-card">
+                    <div class="panel-header-flex"><h3>Camp Regs</h3><button class="btn-excel" onclick="downloadCampExcel()">Excel</button></div>
+                    <table><thead><tr><th>Name</th><th>Roll No</th><th>Dept/Year/Sem</th><th>Part-V</th><th>Group</th><th>Mobile</th><th>WhatsApp</th><th>Action</th></tr></thead><tbody id="campTableBody"></tbody></table>
+                </div>
+
+                <div class="admin-panel-card">
+                    <div class="panel-header-flex"><h3>Recycle Bin</h3><button class="btn-delete" onclick="clearRecycleBin()">Empty</button></div>
+                    <table><thead><tr><th>Category Type</th><th>Item Name / Details</th><th>Actions</th></tr></thead><tbody id="recycleBinTableBody"></tbody></table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <div id="matchModal" class="modal"><div class="modal-content"><span class="close-modal" onclick="closeMatchModal()">&times;</span><div id="matchModalBody"></div></div></div>
+        <div id="whatsappSimModal" class="modal" style="z-index:5000;">
+            <div class="modal-content" style="max-width:450px;">
+                <span class="close-modal" onclick="closeWhatsAppSimModal()">&times;</span>
+                <h3 id="waSimTitle">WhatsApp Interactive Notification</h3>
+                <p id="waSimSubtitle"></p>
+                <div id="waSimMessageBody" style="white-space:pre-line; margin:12px 0;"></div>
+                <div style="display:flex; gap:10px;">
+                    <button class="btn btn-success-solid" style="flex:1;" id="waSimAcceptBtn">Accept Request</button>
+                    <button class="btn-delete" style="flex:1;" id="waSimRejectBtn">Reject</button>
+                </div>
+            </div>
+        </div>
+        <div id="waGroupModal" class="modal" style="z-index:4000;"><div class="modal-content" style="max-width:400px; text-align:center;"><h3>NSS Unit 72 Blood Donors</h3><button class="btn btn-success-solid" onclick="joinWhatsAppGroup()">Join Group</button><button class="btn" onclick="closeWaModal()">Cancel</button></div></div>
+        <div id="donorNotifyModal" class="modal" style="z-index:3000;"><div class="modal-content" style="max-width:400px; text-align:center;"><h3>URGENT EMERGENCY!</h3><div id="notifyMessageContent"></div><button class="btn btn-success-solid" onclick="respondToEmergency(true)">Yes</button><button class="btn-delete" onclick="respondToEmergency(false)">No</button></div></div>
+        <div id="passwordModal" class="modal"><div class="modal-content" style="max-width:380px;"><span class="close-modal" onclick="closePasswordModal()">&times;</span><form onsubmit="changeAdminCredentials(event)"><div class="form-group"><label>New Username</label><input type="text" id="new_user" required></div><div class="form-group"><label>Old Password</label><input type="password" id="old_pass" required></div><div class="form-group"><label>New Password</label><input type="password" id="new_pass" required></div><div class="form-group"><label>Confirm</label><input type="password" id="confirm_pass" required></div><button class="btn" style="width:100%;">Update</button></form></div></div>
+        <div id="approverModal" class="modal"><div class="modal-content" style="max-width:400px;"><span class="close-modal" onclick="closeApproverModal()">&times;</span><form onsubmit="saveApprovers(event)"><div class="form-group"><label>Approver 1</label><input type="tel" id="approver1_input" required pattern="[0-9]{10}"></div><div class="form-group"><label>A2 - 1</label><input type="tel" id="app2_1" required pattern="[0-9]{10}"></div><div class="form-group"><label>A2 - 2</label><input type="tel" id="app2_2" required pattern="[0-9]{10}"></div><div class="form-group"><label>A2 - 3</label><input type="tel" id="app2_3" required pattern="[0-9]{10}"></div><div class="form-group"><label>A2 - 4</label><input type="tel" id="app2_4" required pattern="[0-9]{10}"></div><button class="btn" style="width:100%;">Save</button></form></div></div>
+        <div id="acadKeyModal" class="modal"><div class="modal-content" style="max-width:380px;"><span class="close-modal" onclick="closeAcadKeyModal()">&times;</span><form onsubmit="changeAcademicPassword(event)"><div class="form-group"><label>Current</label><input type="password" id="acad_old_pass" required></div><div class="form-group"><label>New</label><input type="password" id="acad_new_pass" required></div><div class="form-group"><label>Confirm</label><input type="password" id="acad_confirm_pass" required></div><button class="btn" style="width:100%;">Update</button></form></div></div>
+
+        <footer>&copy; 2026 NSS Unit 72 Blood Web • Arul Anandar College. All Rights Reserved.</footer>
+    </div>
+
+    <script>
+        function enterBloodWeb() {
+            const welcomeEl = document.getElementById('welcomeScreen');
+            if (!welcomeEl) return;
+            document.body.classList.remove('welcome-locked');
+            welcomeEl.classList.add('welcome-exit');
+            setTimeout(() => { welcomeEl.style.display = 'none'; }, 420);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('appLoader');
+                if (loader) { loader.style.opacity = '0'; setTimeout(() => loader.style.display = 'none', 300); }
+            }, 200);
+            if ("Notification" in window && Notification.permission === "default") document.getElementById('pushBanner').style.display = 'flex';
+            updateAcademicStatusUI();
+        });
+
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('installBanner').style.display = 'flex'; });
+        document.getElementById('installAppBtn').addEventListener('click', async () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') document.getElementById('installBanner').style.display = 'none';
+            deferredPrompt = null;
+        });
+
+        function cleanText(v) { return String(v).replace(/'/g, '’').replace(/"/g, '”').replace(/</g, '‹').replace(/>/g, '›'); }
+        function loadList(key) {
+            try { return JSON.parse(localStorage.getItem(key), (k, v) => typeof v === 'string' ? cleanText(v) : v) || []; }
+            catch (e) { return []; }
+        }
+
+        let donors = loadList('nss_donors'), requests = loadList('nss_requests'), campRegs = loadList('nss_camp');
+        let dailyDonations = loadList('nss_daily_donations'), postDonations = loadList('nss_post_donations'), recycleBin = loadList('nss_recycle_bin');
+        let academicClosedDate = localStorage.getItem('nss_academic_closed_date') || null;
+        let activeEmergency = JSON.parse(localStorage.getItem('nss_active_emergency')) || null;
+        let notificationInterval = null, isDonorEligible = true;
+
+        if (!localStorage.getItem('admin_username')) localStorage.setItem('admin_username', 'admin');
+        if (!localStorage.getItem('admin_password')) localStorage.setItem('admin_password', 'nss72');
+        if (!localStorage.getItem('nss_academic_password')) localStorage.setItem('nss_academic_password', 'nss72');
+
+        function showSection(sectionId, event) {
+            if (event) event.preventDefault();
+            document.querySelectorAll('.container').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(sectionId);
+            if (target) target.classList.add('active');
+            document.querySelectorAll('nav a').forEach(a => { if ((a.getAttribute('onclick') || '').includes("'" + sectionId + "'")) a.classList.add('active'); });
+            window.scrollTo(0, 0);
+        }
+
+        function validateAndSubmit(e, callback) {
+            e.preventDefault();
+            const form = e.target;
+            if (!form.checkValidity()) { form.reportValidity(); return; }
+            form.querySelectorAll('input[type="text"], textarea').forEach(el => el.value = cleanText(el.value));
+            callback();
+        }
+
+        function parseDay(str) {
+            if (!str) return null;
+            const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(str);
+            const d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(str);
+            return isNaN(d) ? null : d;
+        }
+        function normRoll(r) { return String(r || '').trim().toLowerCase(); }
+        function fmtDate(d) {
+            if (!d) return '-';
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
+        function calculateEligibility() {
+            const lastDateVal = document.getElementById('d_last_date').value;
+            const msgEl = document.getElementById('eligibilityMsg');
+            const submitBtn = document.getElementById('donorSubmitBtn');
+            if (!lastDateVal) { msgEl.innerText = 'First Time Donor / Eligible immediately.'; isDonorEligible = true; submitBtn.disabled = false; return 'First Time Donor'; }
+            const lastDate = parseDay(lastDateVal);
+            const today = new Date(); today.setHours(0, 0, 0, 0);
+            const diffDays = Math.round((today - lastDate) / 86400000);
+            const eligibleDate = new Date(lastDate.getFullYear(), lastDate.getMonth(), lastDate.getDate() + 90);
+            if (diffDays < 90 && diffDays >= 0) {
+                msgEl.innerText = `Not Eligible yet. Remaining: ${90 - diffDays} day(s). Next eligible: ${fmtDate(eligibleDate)}`;
+                isDonorEligible = false; submitBtn.disabled = true;
+            } else if (diffDays < 0) {
+                msgEl.innerText = 'Last donation date cannot be in the future.';
+                isDonorEligible = false; submitBtn.disabled = true;
+            } else {
+                msgEl.innerText = '90 days gap completed. Eligible to donate now.';
+                isDonorEligible = true; submitBtn.disabled = false;
+            }
+            return fmtDate(eligibleDate);
+        }
+
+        function requestPushPermission() {
+            if ("Notification" in window) Notification.requestPermission().then(p => { if (p === "granted") document.getElementById('pushBanner').style.display = 'none'; });
+        }
+
+        function registerDonor(e) {
+            validateAndSubmit(e, () => {
+                if (!isDonorEligible) return alert('90-day cooldown period not completed.');
+                const donor = {
+                    id: 'd_' + Date.now(), name: document.getElementById('d_name').value.trim(), age: document.getElementById('d_age').value,
+                    roll: document.getElementById('d_roll').value.trim(), year: document.getElementById('d_year').value,
+                    semester: document.getElementById('d_semester').value, shift: document.getElementById('d_shift').value,
+                    group: document.getElementById('d_group').value, mobile: document.getElementById('d_mobile').value.trim(),
+                    whatsapp: document.getElementById('d_whatsapp').value.trim(), lastDonated: document.getElementById('d_last_date').value || 'First Time Donor'
+                };
+                if (donors.some(d => normRoll(d.roll) === normRoll(donor.roll))) return alert('Roll No already registered.');
+                donors.push(donor); localStorage.setItem('nss_donors', JSON.stringify(donors));
+                document.getElementById('donorForm').reset(); showSection('home'); openWaModal();
+            });
+        }
+
+        function submitRequest(e) {
+            validateAndSubmit(e, () => {
+                const req = {
+                    id: 'r_' + Date.now(), date: document.getElementById('req_date').value, p_name: document.getElementById('p_name').value.trim(),
+                    p_age: document.getElementById('p_age').value, p_group: document.getElementById('p_group').value, p_units: document.getElementById('p_units').value,
+                    p_reason: document.getElementById('p_reason').value.trim(), h_name: document.getElementById('h_name').value.trim(), h_address: document.getElementById('h_address').value.trim(),
+                    r_name: document.getElementById('r_name').value.trim(), r_relation: document.getElementById('r_relation').value.trim(), r_mobile: document.getElementById('r_mobile').value.trim(),
+                    r_whatsapp: document.getElementById('r_whatsapp').value.trim(), r_work: document.getElementById('r_work').value.trim(), status: 'Pending'
+                };
+                requests.push(req); localStorage.setItem('nss_requests', JSON.stringify(requests));
+                sendToApprover1(req.id, true); document.getElementById('requestForm').reset(); showSection('home');
+            });
+        }
+
+        function submitDailyDonation(e) {
+            validateAndSubmit(e, () => {
+                dailyDonations.push({
+                    id: 'dd_' + Date.now(), name: document.getElementById('df_name').value.trim(), roll: document.getElementById('df_roll').value.trim(),
+                    year: document.getElementById('df_year').value, semester: document.getElementById('df_semester').value, shift: document.getElementById('df_shift').value,
+                    group: document.getElementById('df_group').value, mobile: document.getElementById('df_mobile').value.trim(),
+                    whatsapp: document.getElementById('df_whatsapp').value.trim(), age: document.getElementById('df_age').value, createdAt: Date.now()
+                });
+                localStorage.setItem('nss_daily_donations', JSON.stringify(dailyDonations));
+                document.getElementById('dailyDonateForm').reset(); showSection('home'); openWaModal();
+            });
+        }
+
+        function submitPostDonation(e) {
+            validateAndSubmit(e, () => {
+                postDonations.push({
+                    id: 'pd_' + Date.now(), name: document.getElementById('pd_name').value.trim(), roll: document.getElementById('pd_roll').value.trim(),
+                    hospital: document.getElementById('pd_hospital').value.trim(), date: document.getElementById('pd_date').value, group: document.getElementById('pd_group').value
+                });
+                localStorage.setItem('nss_post_donations', JSON.stringify(postDonations));
+                document.getElementById('postDonationForm').reset(); showSection('home');
+            });
+        }
+
+        function submitCamp(e) {
+            validateAndSubmit(e, () => {
+                campRegs.push({
+                    id: 'c_' + Date.now(), name: document.getElementById('c_name').value.trim(), roll: document.getElementById('c_roll').value.trim(),
+                    dept: document.getElementById('c_dept').value.trim(), year: document.getElementById('c_year').value, semester: document.getElementById('c_semester').value,
+                    partv: document.getElementById('c_partv').value, group: document.getElementById('c_group').value,
+                    mobile: document.getElementById('c_mobile').value.trim(), whatsapp: document.getElementById('c_whatsapp').value.trim()
+                });
+                localStorage.setItem('nss_camp', JSON.stringify(campRegs));
+                document.getElementById('campForm').reset(); showSection('home'); openWaModal();
+            });
+        }
+
+        function openWaModal() { document.getElementById('waGroupModal').style.display = 'flex'; }
+        function closeWaModal() { document.getElementById('waGroupModal').style.display = 'none'; }
+        function joinWhatsAppGroup() { alert('Joined WhatsApp group.'); closeWaModal(); }
+
+        function adminLogin(e) {
+            validateAndSubmit(e, () => {
+                if (document.getElementById('adminUser').value.trim() === (localStorage.getItem('admin_username') || 'admin') &&
+                    document.getElementById('adminPass').value === (localStorage.getItem('admin_password') || 'nss72')) {
+                    document.getElementById('adminLoginBox').style.display = 'none';
+                    document.getElementById('adminDashboard').style.display = 'block';
+                    loadAdminData();
+                } else alert('Invalid credentials.');
+            });
+        }
+        function adminLogout() { document.getElementById('adminDashboard').style.display = 'none'; document.getElementById('adminLoginBox').style.display = 'block'; }
+
+        function updateAcademicStatusUI() {
+            const btn = document.getElementById('acadStatusBtn');
+            if (!btn) return;
+            btn.textContent = academicClosedDate ? 'Academic Closed' : 'Academic Open';
+        }
+        function toggleAcademicStatus() {
+            const pass = prompt('Enter Academic Password:');
+            if (pass !== (localStorage.getItem('nss_academic_password') || 'nss72')) return alert('Incorrect password.');
+            if (!academicClosedDate) { academicClosedDate = String(Date.now()); localStorage.setItem('nss_academic_closed_date', academicClosedDate); }
+            else { academicClosedDate = null; localStorage.removeItem('nss_academic_closed_date'); }
+            updateAcademicStatusUI();
+        }
+        function processAcademicExpiry() {
+            if (!academicClosedDate) return alert('Close academic session first.');
+            const isFinal = y => y && y.toLowerCase().includes('final year');
+            donors.filter(d => isFinal(d.year)).forEach(d => recycleBin.push({ category: 'Registered Donor', data: d }));
+            donors = donors.filter(d => !isFinal(d.year));
+            localStorage.setItem('nss_donors', JSON.stringify(donors));
+            localStorage.setItem('nss_recycle_bin', JSON.stringify(recycleBin));
+            loadAdminData();
+        }
+
+        function openPasswordModal() { document.getElementById('passwordModal').style.display = 'flex'; }
+        function closePasswordModal() { document.getElementById('passwordModal').style.display = 'none'; }
+        function changeAdminCredentials(e) {
+            validateAndSubmit(e, () => {
+                if (document.getElementById('old_pass').value !== (localStorage.getItem('admin_password') || 'nss72')) return alert('Wrong old password.');
+                if (document.getElementById('new_pass').value !== document.getElementById('confirm_pass').value) return alert('Passwords do not match.');
+                localStorage.setItem('admin_username', document.getElementById('new_user').value.trim());
+                localStorage.setItem('admin_password', document.getElementById('new_pass').value);
+                closePasswordModal();
+            });
+        }
+        function openAcadKeyModal() { document.getElementById('acadKeyModal').style.display = 'flex'; }
+        function closeAcadKeyModal() { document.getElementById('acadKeyModal').style.display = 'none'; }
+        function changeAcademicPassword(e) {
+            validateAndSubmit(e, () => {
+                if (document.getElementById('acad_old_pass').value !== (localStorage.getItem('nss_academic_password') || 'nss72')) return alert('Wrong current key.');
+                if (document.getElementById('acad_new_pass').value !== document.getElementById('acad_confirm_pass').value) return alert('Mismatch.');
+                localStorage.setItem('nss_academic_password', document.getElementById('acad_new_pass').value);
+                closeAcadKeyModal();
+            });
+        }
+
+        const DEFAULT_APPROVER_1 = '9597207103';
+        const DEFAULT_APPROVER_2_LIST = ['9087951248', '9876543210', '9123456789', '9988776655'];
+        function getApprover1() { return localStorage.getItem('nss_approver1') || DEFAULT_APPROVER_1; }
+        function getApprover2List() { try { return JSON.parse(localStorage.getItem('nss_approver2_list')) || DEFAULT_APPROVER_2_LIST; } catch { return DEFAULT_APPROVER_2_LIST; } }
+        function openApproverModal() {
+            document.getElementById('approver1_input').value = getApprover1();
+            const l = getApprover2List();
+            ['app2_1','app2_2','app2_3','app2_4'].forEach((id, idx) => document.getElementById(id).value = l[idx] || '');
+            document.getElementById('approverModal').style.display = 'flex';
+        }
+        function closeApproverModal() { document.getElementById('approverModal').style.display = 'none'; }
+        function saveApprovers(e) {
+            e.preventDefault();
+            localStorage.setItem('nss_approver1', document.getElementById('approver1_input').value.trim());
+            localStorage.setItem('nss_approver2_list', JSON.stringify(['app2_1','app2_2','app2_3','app2_4'].map(id => document.getElementById(id).value.trim())));
+            closeApproverModal(); loadAdminData();
+        }
+
+        function loadAdminData() {
+            donors = loadList('nss_donors'); requests = loadList('nss_requests'); campRegs = loadList('nss_camp');
+            dailyDonations = loadList('nss_daily_donations'); postDonations = loadList('nss_post_donations'); recycleBin = loadList('nss_recycle_bin');
+
+            document.getElementById('postDonationTableBody').innerHTML = postDonations.map((pd, i) => `<tr><td>${pd.name}</td><td>${pd.roll}</td><td>${pd.hospital}</td><td>${pd.date}</td><td>${pd.group}</td><td><button class="btn-delete" onclick="moveToBin('Post-Donation Record',${i})">Del</button></td></tr>`).join('') || '<tr><td colspan="6">No records</td></tr>';
+            document.getElementById('requestsTableBody').innerHTML = requests.map((r, i) => `<tr><td>${r.p_name}</td><td>${r.p_group}</td><td>${r.p_units}</td><td>${r.h_name}</td><td>${r.r_name} (${r.r_mobile})</td><td>${r.status}</td><td><div class="action-btns">${stageActionButtons(r)}<button class="btn-match" onclick="findMatches('${r.p_group}')">Match</button><button class="btn-delete" onclick="moveToBin('Blood Request',${i})">Del</button></div></td></tr>`).join('') || '<tr><td colspan="7">No requests</td></tr>';
+            document.getElementById('dailyDonationsTableBody').innerHTML = dailyDonations.map((dd, i) => `<tr><td>${dd.name}</td><td>${dd.roll}</td><td>${dd.year}/${dd.semester}/${dd.shift}</td><td>${dd.group}</td><td>${dd.mobile}</td><td>${dd.whatsapp}</td><td>${dd.age}</td><td><button class="btn-delete" onclick="moveToBin('Daily Donation',${i})">Del</button></td></tr>`).join('') || '<tr><td colspan="8">No records</td></tr>';
+
+            const gf = document.getElementById('donorGroupFilter').value;
+            const fd = gf ? donors.filter(d => d.group === gf) : donors;
+            document.getElementById('donorsTableBody').innerHTML = fd.map((d) => { const idx = donors.indexOf(d); return `<tr><td>${d.name}</td><td>${d.roll}</td><td>${d.year}/${d.semester}/${d.shift}</td><td>${d.group}</td><td>${d.mobile}</td><td>${d.whatsapp}</td><td>${d.lastDonated}</td><td><button class="btn-delete" onclick="moveToBin('Registered Donor',${idx})">Del</button></td></tr>`; }).join('') || '<tr><td colspan="8">No donors</td></tr>';
+
+            document.getElementById('campTableBody').innerHTML = campRegs.map((c, i) => `<tr><td>${c.name}</td><td>${c.roll}</td><td>${c.dept}/${c.year}/${c.semester}</td><td>${c.partv}</td><td>${c.group}</td><td>${c.mobile}</td><td>${c.whatsapp}</td><td><button class="btn-delete" onclick="moveToBin('Camp Registration',${i})">Del</button></td></tr>`).join('') || '<tr><td colspan="8">No camps</td></tr>';
+            document.getElementById('recycleBinTableBody').innerHTML = recycleBin.map((b, i) => `<tr><td>${b.category}</td><td>${b.data.name || b.data.p_name}</td><td><button class="btn-restore" onclick="restoreFromBin(${i})">Restore</button><button class="btn-delete" onclick="permanentDelete(${i})">Purge</button></td></tr>`).join('') || '<tr><td colspan="3">Empty</td></tr>';
+            renderEligibilityAnalysis();
+        }
+
+        function moveToBin(cat, i) {
+            const map = { 'Blood Request': requests, 'Daily Donation': dailyDonations, 'Registered Donor': donors, 'Camp Registration': campRegs, 'Post-Donation Record': postDonations };
+            const keys = { 'Blood Request': 'nss_requests', 'Daily Donation': 'nss_daily_donations', 'Registered Donor': 'nss_donors', 'Camp Registration': 'nss_camp', 'Post-Donation Record': 'nss_post_donations' };
+            const item = map[cat].splice(i, 1)[0];
+            recycleBin.push({ category: cat, data: item });
+            localStorage.setItem(keys[cat], JSON.stringify(map[cat]));
+            localStorage.setItem('nss_recycle_bin', JSON.stringify(recycleBin));
+            loadAdminData();
+        }
+        function restoreFromBin(i) {
+            const b = recycleBin.splice(i, 1)[0];
+            const map = { 'Blood Request': requests, 'Daily Donation': dailyDonations, 'Registered Donor': donors, 'Camp Registration': campRegs, 'Post-Donation Record': postDonations };
+            const keys = { 'Blood Request': 'nss_requests', 'Daily Donation': 'nss_daily_donations', 'Registered Donor': 'nss_donors', 'Camp Registration': 'nss_camp', 'Post-Donation Record': 'nss_post_donations' };
+            map[b.category].push(b.data);
+            localStorage.setItem(keys[b.category], JSON.stringify(map[b.category]));
+            localStorage.setItem('nss_recycle_bin', JSON.stringify(recycleBin));
+            loadAdminData();
+        }
+        function permanentDelete(i) { recycleBin.splice(i, 1); localStorage.setItem('nss_recycle_bin', JSON.stringify(recycleBin)); loadAdminData(); }
+        function clearRecycleBin() { recycleBin = []; localStorage.setItem('nss_recycle_bin', '[]'); loadAdminData(); }
+
+        function stageActionButtons(r) {
+            if (r.status === 'Pending') return `<button class="btn-accept" onclick="sendToApprover1('${r.id}')">Send to A1</button><button class="btn-reject" onclick="updateStatus('${r.id}','Rejected')">Reject</button>`;
+            if (r.status === 'Approver 1 Accepted') return `<button class="btn-accept" onclick="sendToApprover2List('${r.id}')">Send to A2</button><button class="btn-reject" onclick="updateStatus('${r.id}','Rejected')">Reject</button>`;
+            if (r.status === 'Accepted') return `<button class="btn-accept" onclick="showEligibleDonors('${r.id}')">Notify Donors</button>`;
+            return '';
+        }
+        function updateStatus(id, st) { requests = requests.map(r => r.id === id ? { ...r, status: st } : r); localStorage.setItem('nss_requests', JSON.stringify(requests)); loadAdminData(); }
+        function sendToApprover1(id, sendOnly) {
+            const r = requests.find(x => x.id === id); if (!r) return;
+            const n = getApprover1(); window.waCtx = { i: id, s: 1 };
+            showWhatsAppSimModal(`Approver 1 (${n})`, `Patient: ${r.p_name}, Group: ${r.p_group}, Hospital: ${r.h_name}`, [n], sendOnly ? null : () => approveStage1(id), () => updateStatus(id, 'Rejected'));
+        }
+        function sendToApprover2List(id) {
+            const r = requests.find(x => x.id === id); if (!r) return;
+            const l = getApprover2List(); window.waCtx = { i: id, s: 2 };
+            showWhatsAppSimModal('Approver 2 List', `Patient: ${r.p_name}, Group: ${r.p_group}, Hospital: ${r.h_name}`, l, () => approveStage2(id), () => updateStatus(id, 'Rejected'));
+        }
+        function approveStage1(id) { updateStatus(id, 'Approver 1 Accepted'); sendToApprover2List(id); }
+        function approveStage2(id) { updateStatus(id, 'Accepted'); showEligibleDonors(id); }
+
+        function showWhatsAppSimModal(sub, msg, nums, onAccept, onReject) {
+            document.getElementById('waSimSubtitle').innerText = sub;
+            document.getElementById('waSimMessageBody').innerText = msg;
+            const a = document.getElementById('waSimAcceptBtn'), r = document.getElementById('waSimRejectBtn');
+            a.style.display = r.style.display = onAccept ? '' : 'none';
+            a.onclick = () => { closeWhatsAppSimModal(); onAccept(); };
+            r.onclick = () => { closeWhatsAppSimModal(); onReject(); };
+            document.getElementById('whatsappSimModal').style.display = 'flex';
+        }
+        function closeWhatsAppSimModal() { document.getElementById('whatsappSimModal').style.display = 'none'; window.waCtx = null; }
+
+        function getDonorEligibility(d) {
+            const last = parseDay(d.lastDonated);
+            if (!last) return { eligible: true, firstTime: true, last: null, daysSince: null, nextDate: null };
+            const today = new Date(); today.setHours(0, 0, 0, 0);
+            const days = Math.round((today - last) / 86400000);
+            return { eligible: days >= 90, firstTime: false, last, daysSince: days, nextDate: new Date(last.getFullYear(), last.getMonth(), last.getDate() + 90) };
+        }
+        function renderEligibilityAnalysis() {
+            const f = document.getElementById('eligFilter').value;
+            let ok = 0, no = 0;
+            const rows = donors.map(d => {
+                const e = getDonorEligibility(d);
+                e.eligible ? ok++ : no++;
+                if (f === 'eligible' && !e.eligible) return '';
+                if (f === 'cooling' && e.eligible) return '';
+                return `<tr><td>${d.name}</td><td>${d.roll}</td><td>${d.group}</td><td>${e.firstTime ? 'First Time' : fmtDate(e.last)}</td><td>${e.firstTime ? '-' : e.daysSince}</td><td>${e.firstTime ? 'Now' : fmtDate(e.nextDate)}</td><td>${e.eligible ? 'Eligible' : (90 - e.daysSince) + 'd left'}</td></tr>`;
+            }).join('');
+            document.getElementById('eligSummary').innerHTML = `<span>Eligible: <b>${ok}</b></span><span>Not Eligible: <b>${no}</b></span>`;
+            document.getElementById('eligTableBody').innerHTML = rows || '<tr><td colspan="7">No donors</td></tr>';
+        }
+
+        function getCompatibleGroups(g) {
+            const map = { 'O-':['O-'], 'O+':['O-','O+'], 'A-':['O-','A-'], 'A+':['O-','O+','A-','A+'], 'B-':['O-','B-'], 'B+':['O-','O+','B-','B+'], 'AB-':['O-','A-','B-','AB-'], 'AB+':['O-','O+','A-','A+','B-','B+','AB-','AB+'] };
+            return map[g] || [g];
+        }
+        function findMatches(g) {
+            const list = donors.filter(d => getCompatibleGroups(g).includes(d.group) && getDonorEligibility(d).eligible);
+            document.getElementById('matchModalBody').innerHTML = list.length ? `<table><thead><tr><th>Name</th><th>Group</th><th>WhatsApp</th></tr></thead><tbody>${list.map(d => `<tr><td>${d.name}</td><td>${d.group}</td><td>${d.whatsapp}</td></tr>`).join('')}</tbody></table>` : 'No eligible donors.';
+            document.getElementById('matchModal').style.display = 'flex';
+        }
+        function showEligibleDonors(id) { const r = requests.find(x => x.id === id); if (r) findMatches(r.p_group); }
+        function closeMatchModal() { document.getElementById('matchModal').style.display = 'none'; }
+
+        function respondToEmergency(ok) { document.getElementById('donorNotifyModal').style.display = 'none'; alert(ok ? 'Recorded: Yes' : 'Recorded: No'); }
+
+        function csvCell(v) { return `"${String(v ?? '').replace(/"/g, '""')}"`; }
+        function triggerDownload(csv, name) {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
+            a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        }
+        function downloadDailyDonationsExcel() { triggerDownload("Name,Roll,Year,Sem,Shift,Group,Mobile,WhatsApp,Age\n" + dailyDonations.map(d => [d.name,d.roll,d.year,d.semester,d.shift,d.group,d.mobile,d.whatsapp,d.age].map(csvCell).join(',')).join('\n'), "NSS_Daily_Donations.csv"); }
+        function downloadDonorsExcel() { triggerDownload("Name,Roll,Year,Sem,Shift,Group,Mobile,WhatsApp,LastDonated\n" + donors.map(d => [d.name,d.roll,d.year,d.semester,d.shift,d.group,d.mobile,d.whatsapp,d.lastDonated].map(csvCell).join(',')).join('\n'), "NSS_Registered_Donors.csv"); }
+        function downloadCampExcel() { triggerDownload("Name,Roll,Dept,Year,Sem,PartV,Group,Mobile,WhatsApp\n" + campRegs.map(c => [c.name,c.roll,c.dept,c.year,c.semester,c.partv,c.group,c.mobile,c.whatsapp].map(csvCell).join(',')).join('\n'), "NSS_Camp_Registrations.csv"); }
+        function downloadPostDonationExcel() { triggerDownload("Name,Roll,Hospital,Date,Group\n" + postDonations.map(p => [p.name,p.roll,p.hospital,p.date,p.group].map(csvCell).join(',')).join('\n'), "NSS_Post_Donation_Records.csv"); }
+    </script>
+</body>
+</html>
+```[cite: 2]
