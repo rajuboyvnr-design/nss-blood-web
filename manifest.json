@@ -1,0 +1,56 @@
+{
+  "name": "NSS Unit 72 Blood App",
+  "short_name": "NSS Blood",
+  "description": "Instant Campus Blood Alert Network — Direct 1-click patient-details WhatsApp broadcast to matching blood group donors with real-time emergency warning alarm.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#001e50",
+  "theme_color": "#001e50",
+  "lang": "en",
+  "categories": ["health", "medical", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Emergency Alerts",
+      "short_name": "Alerts",
+      "description": "View active blood alerts and accept open requests",
+      "url": "./index.html#alerts",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Send Blood Alert",
+      "short_name": "Alert Now",
+      "description": "Send instant patient-details WhatsApp alert & alarm",
+      "url": "./index.html#blood-req",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Register Donor",
+      "short_name": "Donor",
+      "description": "Register as a campus blood donor",
+      "url": "./index.html#donor-reg",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
