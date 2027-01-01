@@ -174,7 +174,7 @@ nav a.active { background: var(--mandi-gold); color: var(--mandi-navy); font-wei
 .mobile-bottom-nav {
     display: none; position: fixed; bottom: 0; left: 0; right: 0; height: var(--bottom-nav-h);
     background: var(--mandi-navy); border-top: 3px solid var(--mandi-gold); z-index: 1200;
-    grid-template-columns: repeat(5, 1fr); align-items: center; padding-bottom: env(safe-area-inset-bottom, 0);
+    align-items: center; padding-bottom: env(safe-area-inset-bottom, 0);
 }
 .bnav-item {
     color: rgba(255, 255, 255, 0.78); text-decoration: none; display: flex; flex-direction: column;
@@ -184,7 +184,7 @@ nav a.active { background: var(--mandi-gold); color: var(--mandi-navy); font-wei
 .bnav-item i { font-size: 1.15rem; }
 .bnav-item.active { color: var(--mandi-gold); }
 .bnav-badge {
-    position: absolute; top: 8px; right: 20%; background: var(--danger); color: #fff;
+    position: absolute; top: 8px; right: 12%; background: var(--danger); color: #fff;
     font-size: 0.6rem; font-weight: 800; min-width: 16px; height: 16px; border-radius: 999px;
     display: inline-flex; align-items: center; justify-content: center; padding: 0 4px;
 }
@@ -431,7 +431,18 @@ footer { background: var(--mandi-navy); color: #fff; text-align: center; padding
 @media (max-width: 768px) {
     header { padding: 0.7rem 1rem; }
     header nav, .fast-access-bar { display: none; }
-    .mobile-bottom-nav { display: grid; }
+    .mobile-bottom-nav {
+        display: flex;
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 2px;
+        padding: 0 6px env(safe-area-inset-bottom, 0);
+        -webkit-overflow-scrolling: touch;
+    }
+    .bnav-item {
+        min-width: 72px;
+        flex: 0 0 auto;
+    }
     body { padding-bottom: calc(var(--bottom-nav-h) + 14px); }
     #toastContainer { bottom: calc(var(--bottom-nav-h) + 14px); left: 12px; right: 12px; max-width: none; }
     .hero h1 { font-size: 1.75rem; }
@@ -907,7 +918,9 @@ footer { background: var(--mandi-navy); color: #fff; text-align: center; padding
         <nav class="mobile-bottom-nav" aria-label="App Navigation">
             <a href="#home" class="bnav-item active" onclick="showSection('home', event)"><i class="fa-solid fa-house"></i><span>Home</span></a>
             <a href="#alerts" class="bnav-item" onclick="showSection('alerts', event)"><i class="fa-solid fa-bell"></i><span>Alerts</span><span id="bnavAlertBadge" class="bnav-badge" style="display:none;">0</span></a>
-            <a href="#blood-req" class="bnav-item" onclick="showSection('blood-req', event)"><i class="fa-solid fa-bolt"></i><span>Alert Now</span></a>
+            <a href="#blood-req" class="bnav-item" onclick="showSection('blood-req', event)"><i class="fa-solid fa-bolt"></i><span>Request</span></a>
+            <a href="#donate-form-sec" class="bnav-item" onclick="showSection('donate-form-sec', event)"><i class="fa-solid fa-hand-holding-droplet"></i><span>Daily</span></a>
+            <a href="#post-donation-sec" class="bnav-item" onclick="showSection('post-donation-sec', event)"><i class="fa-solid fa-certificate"></i><span>Post-Cert</span></a>
             <a href="#donor-reg" class="bnav-item" onclick="showSection('donor-reg', event)"><i class="fa-solid fa-qrcode"></i><span>QR Reg</span></a>
             <a href="#admin-sec" class="bnav-item" onclick="showSection('admin-sec', event)"><i class="fa-solid fa-lock"></i><span>Admin</span></a>
         </nav>
@@ -1017,8 +1030,6 @@ let donors = [], requests = [], campRegs = [], dailyDonations = [], postDonation
 let pendingCertificateData = null, pendingCertificateName = '';
 let qrStream = null, qrScanTimer = null;
 let audioCtx = null, keepAliveOsc = null, alarmInterval = null, isAlarmArmed = false, isAlarmRinging = false, activeAlarmReqId = null;
-let currentDonorAlarmReqId = null, currentDonorAlarmShowCompat = false, currentDonorAlarmEligibleOnly = false;
-let pendingConfirm = null;
 
 function esc(v) { return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function cleanInput(v) { return String(v ?? '').trim().replace(/\s+/g, ' '); }
@@ -1074,6 +1085,7 @@ function enterBloodWeb(instant = false) {
 
 function showSection(id, event) {
     if (event) event.preventDefault();
+    enterBloodWeb(true);
     stopDonorQrScanner();
     document.querySelectorAll('.container').forEach((c) => c.classList.remove('active'));
     const target = document.getElementById(id);
@@ -1089,9 +1101,6 @@ function showSection(id, event) {
     window.scrollTo(0, 0);
 }
 
-// ============================================================
-// 1. DONOR REGISTRATION QR CODE & SCAN-TO-FILL
-// ============================================================
 function buildDonorRegistrationQrUrl(includeFormData = false) {
     const base = `${location.origin}${location.pathname}#donor-reg`;
     if (!includeFormData) return `${base}?qr=donor_reg`;
@@ -1123,16 +1132,9 @@ function updateDonorQr(includeFormData = false) {
 function applyDonorDataToForm(data) {
     if (!data || typeof data !== 'object') return false;
     const map = {
-        name: 'd_name', fullName: 'd_name',
-        age: 'd_age',
-        roll: 'd_roll', rollNo: 'd_roll',
-        year: 'd_year',
-        semester: 'd_semester',
-        shift: 'd_shift',
-        group: 'd_group', bloodGroup: 'd_group',
-        mobile: 'd_mobile', phone: 'd_mobile',
-        whatsapp: 'd_whatsapp',
-        email: 'd_email'
+        name: 'd_name', fullName: 'd_name', age: 'd_age', roll: 'd_roll', rollNo: 'd_roll',
+        year: 'd_year', semester: 'd_semester', shift: 'd_shift', group: 'd_group',
+        bloodGroup: 'd_group', mobile: 'd_mobile', phone: 'd_mobile', whatsapp: 'd_whatsapp', email: 'd_email'
     };
     let filled = 0;
     Object.entries(map).forEach(([key, id]) => {
@@ -1155,10 +1157,7 @@ function applyDonorDataToForm(data) {
 function parseDonorPayloadString(raw) {
     const text = String(raw || '').trim();
     if (!text) return false;
-    try {
-        const obj = JSON.parse(text);
-        return applyDonorDataToForm(obj);
-    } catch {}
+    try { return applyDonorDataToForm(JSON.parse(text)); } catch {}
     try {
         const normalized = text.replace('#donor-reg?', '?');
         const url = new URL(normalized, location.origin);
@@ -1185,17 +1184,13 @@ function openQrPayloadModal() { document.getElementById('qrPayloadModal').style.
 function closeQrPayloadModal() { document.getElementById('qrPayloadModal').style.display = 'none'; }
 function applyQrPayloadFromInput() {
     const raw = document.getElementById('qrPayloadInput').value;
-    if (!parseDonorPayloadString(raw)) {
-        return showToast('Invalid QR data. Use a donor-reg URL or JSON.', 'error');
-    }
+    if (!parseDonorPayloadString(raw)) return showToast('Invalid QR data. Use a donor-reg URL or JSON.', 'error');
     closeQrPayloadModal();
 }
 
 async function toggleDonorQrScanner() {
     if (qrStream) { stopDonorQrScanner(); return; }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        return openQrPayloadModal();
-    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return openQrPayloadModal();
     try {
         qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
         const video = document.getElementById('qrVideo');
@@ -1203,7 +1198,6 @@ async function toggleDonorQrScanner() {
         await video.play();
         document.getElementById('qrCameraPanel').style.display = 'block';
         document.getElementById('qrScanBtnLabel').textContent = 'Stop Scanner';
-
         const detector = ('BarcodeDetector' in window) ? new BarcodeDetector({ formats: ['qr_code'] }) : null;
         if (!detector) {
             document.getElementById('qrScanStatus').textContent = 'Camera open — browser lacks BarcodeDetector; use Paste QR Text/URL if needed.';
@@ -1237,15 +1231,11 @@ function stopDonorQrScanner() {
     if (lbl) lbl.textContent = 'Scan QR Camera';
 }
 
-// ============================================================
-// 2. POST-DONATION CERTIFICATE UPLOAD & ADMIN VIEWER
-// ============================================================
 function handleCertificateFile(e) {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) return showToast('Please select an image file (JPG/PNG/WEBP).', 'error');
     if (file.size > 2.5 * 1024 * 1024) return showToast('Image too large (max 2.5 MB).', 'warning');
-
     const reader = new FileReader();
     reader.onload = () => {
         pendingCertificateData = reader.result;
@@ -1262,8 +1252,7 @@ function handleCertificateFile(e) {
 }
 
 function clearCertificatePreview() {
-    pendingCertificateData = null;
-    pendingCertificateName = '';
+    pendingCertificateData = null; pendingCertificateName = '';
     const input = document.getElementById('pd_cert_file');
     const img = document.getElementById('pd_cert_preview');
     const meta = document.getElementById('pd_cert_meta');
@@ -1289,22 +1278,15 @@ function viewCertificateModal(index) {
 }
 function closeCertModal() { document.getElementById('certViewerModal').style.display = 'none'; }
 
-// ============================================================
-// Core Forms & Admin
-// ============================================================
 function validateAndRun(e, fn) { e.preventDefault(); if (!e.target.checkValidity()) { e.target.reportValidity(); return; } fn(); }
 
 function registerDonor(e) {
     validateAndRun(e, () => {
         const donor = {
-            id: 'd_' + Date.now(),
-            name: cleanInput(document.getElementById('d_name').value),
-            age: document.getElementById('d_age').value,
-            roll: cleanInput(document.getElementById('d_roll').value),
-            year: document.getElementById('d_year').value,
-            semester: document.getElementById('d_semester').value,
-            shift: document.getElementById('d_shift').value,
-            group: document.getElementById('d_group').value,
+            id: 'd_' + Date.now(), name: cleanInput(document.getElementById('d_name').value),
+            age: document.getElementById('d_age').value, roll: cleanInput(document.getElementById('d_roll').value),
+            year: document.getElementById('d_year').value, semester: document.getElementById('d_semester').value,
+            shift: document.getElementById('d_shift').value, group: document.getElementById('d_group').value,
             mobile: normalizeWa10(document.getElementById('d_mobile').value),
             whatsapp: normalizeWa10(document.getElementById('d_whatsapp').value),
             email: cleanInput(document.getElementById('d_email').value),
@@ -1312,11 +1294,9 @@ function registerDonor(e) {
         };
         loadAllState();
         if (donors.some((d) => normRoll(d.roll) === normRoll(donor.roll))) return showToast('Roll No already registered!', 'error');
-        donors.push(donor);
-        saveList(STORAGE_KEYS.donors, donors);
+        donors.push(donor); saveList(STORAGE_KEYS.donors, donors);
         localStorage.setItem(STORAGE_KEYS.myDonorRoll, donor.roll);
-        document.getElementById('donorForm').reset();
-        refreshAllUI();
+        document.getElementById('donorForm').reset(); refreshAllUI();
         showToast(`Registered ${donor.name} (${donor.group})!`, 'success');
     });
 }
@@ -1327,22 +1307,17 @@ function submitPostDonation(e) {
         const roll = cleanInput(document.getElementById('pd_roll').value);
         const date = document.getElementById('pd_date').value;
         postDonations.push({
-            id: 'pd_' + Date.now(),
-            name: cleanInput(document.getElementById('pd_name').value),
-            roll,
-            hospital: cleanInput(document.getElementById('pd_hospital').value),
-            date,
+            id: 'pd_' + Date.now(), name: cleanInput(document.getElementById('pd_name').value),
+            roll, hospital: cleanInput(document.getElementById('pd_hospital').value), date,
             group: document.getElementById('pd_group').value,
-            certificateData: pendingCertificateData || '',
-            certificateName: pendingCertificateName || ''
+            certificateData: pendingCertificateData || '', certificateName: pendingCertificateName || ''
         });
         saveList(STORAGE_KEYS.post, postDonations);
         donors = donors.map((d) => normRoll(d.roll) === normRoll(roll) ? { ...d, lastDonated: date } : d);
         saveList(STORAGE_KEYS.donors, donors);
         document.getElementById('postDonationForm').reset();
         document.getElementById('pd_date').value = fmtDate(new Date());
-        clearCertificatePreview();
-        refreshAllUI();
+        clearCertificatePreview(); refreshAllUI();
         showToast('Post-donation record & certificate saved!', 'success');
     });
 }
@@ -1351,20 +1326,14 @@ function submitDailyDonation(e) {
     validateAndRun(e, () => {
         loadAllState();
         dailyDonations.push({
-            id: 'dd_' + Date.now(),
-            name: cleanInput(document.getElementById('df_name').value),
-            roll: cleanInput(document.getElementById('df_roll').value),
-            year: document.getElementById('df_year').value,
-            semester: document.getElementById('df_semester').value,
-            shift: document.getElementById('df_shift').value,
-            group: document.getElementById('df_group').value,
-            mobile: normalizeWa10(document.getElementById('df_mobile').value),
-            whatsapp: normalizeWa10(document.getElementById('df_whatsapp').value),
-            age: document.getElementById('df_age').value
+            id: 'dd_' + Date.now(), name: cleanInput(document.getElementById('df_name').value),
+            roll: cleanInput(document.getElementById('df_roll').value), year: document.getElementById('df_year').value,
+            semester: document.getElementById('df_semester').value, shift: document.getElementById('df_shift').value,
+            group: document.getElementById('df_group').value, mobile: normalizeWa10(document.getElementById('df_mobile').value),
+            whatsapp: normalizeWa10(document.getElementById('df_whatsapp').value), age: document.getElementById('df_age').value
         });
         saveList(STORAGE_KEYS.daily, dailyDonations);
-        document.getElementById('dailyDonateForm').reset();
-        refreshAllUI();
+        document.getElementById('dailyDonateForm').reset(); refreshAllUI();
         showToast('Daily donation recorded!', 'success');
     });
 }
@@ -1373,31 +1342,22 @@ function submitCamp(e) {
     validateAndRun(e, () => {
         loadAllState();
         campRegs.push({
-            id: 'c_' + Date.now(),
-            name: cleanInput(document.getElementById('c_name').value),
-            roll: cleanInput(document.getElementById('c_roll').value),
-            dept: cleanInput(document.getElementById('c_dept').value),
-            year: document.getElementById('c_year').value,
-            semester: document.getElementById('c_semester').value,
-            partv: document.getElementById('c_partv').value,
-            group: document.getElementById('c_group').value,
-            mobile: normalizeWa10(document.getElementById('c_mobile').value),
-            whatsapp: normalizeWa10(document.getElementById('c_whatsapp').value)
+            id: 'c_' + Date.now(), name: cleanInput(document.getElementById('c_name').value),
+            roll: cleanInput(document.getElementById('c_roll').value), dept: cleanInput(document.getElementById('c_dept').value),
+            year: document.getElementById('c_year').value, semester: document.getElementById('c_semester').value,
+            partv: document.getElementById('c_partv').value, group: document.getElementById('c_group').value,
+            mobile: normalizeWa10(document.getElementById('c_mobile').value), whatsapp: normalizeWa10(document.getElementById('c_whatsapp').value)
         });
         saveList(STORAGE_KEYS.camp, campRegs);
-        document.getElementById('campForm').reset();
-        refreshAllUI();
+        document.getElementById('campForm').reset(); refreshAllUI();
         showToast('Camp registration saved!', 'success');
     });
 }
 
 function buildPatientOnlyMessage(req) {
     return [
-        `Patient Name: ${req.p_name || '-'}`,
-        `Age: ${req.p_age || '-'}`,
-        `Blood Group: ${req.p_group || '-'}`,
-        `Units Required: ${req.maxSlots || req.p_units || 1}`,
-        req.p_reason ? `Reason: ${req.p_reason}` : '',
+        `Patient Name: ${req.p_name || '-'}`, `Age: ${req.p_age || '-'}`, `Blood Group: ${req.p_group || '-'}`,
+        `Units Required: ${req.maxSlots || req.p_units || 1}`, req.p_reason ? `Reason: ${req.p_reason}` : '',
         req.h_name ? `Hospital: ${req.h_name}${req.h_address ? ', ' + req.h_address : ''}` : '',
         req.r_name ? `Contact: ${req.r_name} (${req.r_mobile || req.r_whatsapp || ''})` : ''
     ].filter(Boolean).join('\n');
@@ -1418,10 +1378,8 @@ function submitRequest(e) {
             r_whatsapp: normalizeWa10(document.getElementById('r_whatsapp').value), r_email: cleanInput(document.getElementById('r_email').value),
             r_work: cleanInput(document.getElementById('r_work').value), status: STATUS.ACTIVE, acceptedDonors: [], isLocked: false
         };
-        requests.unshift(req);
-        saveList(STORAGE_KEYS.requests, requests);
-        document.getElementById('requestForm').reset();
-        document.getElementById('req_date').value = fmtDate(new Date());
+        requests.unshift(req); saveList(STORAGE_KEYS.requests, requests);
+        document.getElementById('requestForm').reset(); document.getElementById('req_date').value = fmtDate(new Date());
         refreshAllUI();
         startEmergencyAlarm(`URGENT ${req.p_group} BLOOD NEEDED`, buildPatientOnlyMessage(req), req.id);
     });
@@ -1487,8 +1445,7 @@ function setActiveDonorByRoll() {
     const roll = cleanInput(document.getElementById('myDonorRollInput').value);
     const found = donors.find((d) => normRoll(d.roll) === normRoll(roll));
     if (!found) return showToast('Roll No not found.', 'error');
-    localStorage.setItem(STORAGE_KEYS.myDonorRoll, found.roll);
-    refreshAllUI();
+    localStorage.setItem(STORAGE_KEYS.myDonorRoll, found.roll); refreshAllUI();
 }
 function clearActiveDonor() { localStorage.removeItem(STORAGE_KEYS.myDonorRoll); refreshAllUI(); }
 
@@ -1542,9 +1499,7 @@ function loadAdminData() {
     document.getElementById('postDonationTableBody').innerHTML = postDonations.map((pd, i) => `
         <tr>
             <td>${esc(pd.name)}</td><td>${esc(pd.roll)}</td><td>${esc(pd.hospital)}</td><td>${esc(pd.date)}</td><td>${esc(pd.group)}</td>
-            <td>${pd.certificateData
-                ? `<button type="button" class="btn-match" onclick="viewCertificateModal(${i})"><i class="fa-solid fa-image"></i> View Cert</button>`
-                : '<span class="meta-sub">No image</span>'}</td>
+            <td>${pd.certificateData ? `<button type="button" class="btn-match" onclick="viewCertificateModal(${i})"><i class="fa-solid fa-image"></i> View Cert</button>` : '<span class="meta-sub">No image</span>'}</td>
             <td><button class="btn-delete" onclick="moveToBin('Post-Donation Record',${i})">Del</button></td>
         </tr>
     `).join('') || '<tr><td colspan="7">No records</td></tr>';
